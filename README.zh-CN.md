@@ -42,7 +42,7 @@ python3 homelab_3am.py --excuse
 
 - **后半夜加压**：`04:00` 后偶发双告警，`05:00` 触发一次「黎明前暗涌」集中故障。
 - **动态 SRE 复盘报告**：按你的实际按键统计生成平均健康度、绿灯率、称号、运维画像、根本原因与改进措施。
-- **网页版彩蛋**：亦可在 [space.paff.dev/3am/](https://space.paff.dev/3am/) 直接游玩（支持 EN / 中文 / 日本語）。
+- **网页版彩蛋**：亦可在 [space.paff.dev/3am/](https://space.paff.dev/3am/) 直接游玩（支持 EN / 中文）。
 
 ## License
 

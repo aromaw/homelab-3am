@@ -43,7 +43,7 @@ Every incident displays a recommended strategy hint (**`[宜F]`** Debug / **`[�
 - **Escalating Late-Night Pacing**: Occasional double alerts after `04:00`, plus a **`05:00` Dawn Surge** climax before sunrise.
 - **42 Hand-Crafted Incidents**: 7 unique alerts per node with per-run deduplication so the same joke doesn't repeat back-to-back.
 - **Dynamic SRE Postmortem**: Computes real **Rack Health** & **Green Rate**, assigns an **Ops Persona** based on your actual keypresses, and generates tailored Root Cause & Action Items.
-- **Web Edition**: Also playable as a Swiss-minimalist Easter egg at [space.paff.dev/3am/](https://space.paff.dev/3am/) (EN / 中文 / 日本語).
+- **Web Edition**: Also playable as a Swiss-minimalist Easter egg at [space.paff.dev/3am/](https://space.paff.dev/3am/) (EN / 中文).
 
 ## License
 
