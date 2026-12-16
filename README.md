@@ -1,45 +1,49 @@
-# HOMELAB 3AM // 凌晨一点的 Homelab 救火模拟器
+# HOMELAB 3AM
 
-> *“代号 3AM，班次 01:00 → 06:00。现在是凌晨一点，你只想睡觉，但你的机柜显然不同意。”*
+**English** | [简体中文](README.zh-CN.md)
 
-一个零依赖的 Python 终端实时整活游戏（仅使用标准库 `curses`，全 ASCII 稳定框线）。你的目标是在 **01:00 -> 06:00** 天亮之前，稳住 6 个随时可能起火的 Homelab 服务、保住理智、别睡死在键盘上。
+> *"Codename 3AM, shift 01:00 → 06:00. It is 1:00 AM. You just want to sleep. Your server rack strongly disagrees."*
 
-## 快速开始
+A zero-dependency Python terminal survival game built with only the standard library (`curses` + rock-solid ASCII box drawing). Keep 6 increasingly chaotic homelab services alive from **01:00** to **06:00** sunrise without losing your sanity or passing out on your keyboard.
 
-只需要 Python 3.10+（Linux / macOS 终端开箱即用，无需 `pip install`）：
+## Quick Start
+
+Requires Python 3.10+ (Linux / macOS terminal, no `pip install` needed):
 
 ```bash
 python3 homelab_3am.py
 ```
 
-不想上班/救火，只想随手生成一条今晚的甩锅借口？
+Just want a quick outage excuse for tonight?
 
 ```bash
 python3 homelab_3am.py --excuse
 ```
 
-## 玩法与按键
+## Gameplay & Controls
 
-每条告警会直接标注推荐策略 **`[宜F]` / `[宜R]` / `[宜D]`**（选错也能修，但会更慢、更亏或留技术债）；**血量归零（`DEAD`）的节点只能用 `R` 重启复活**。
+Every incident displays a recommended strategy hint (**`[宜F]`** Debug / **`[宜R]`** Reboot / **`[宜D]`** Blame DNS). Wrong choices can still fix alive nodes, at the cost of extra time, tech debt, or splash damage. **Nodes at `0% HP` (`DEAD`) can ONLY be revived with `R`.**
 
-| 按键 | 操作 | 效果与代价 |
+| Key | Action | Effect & Tradeoff |
 | :--- | :--- | :--- |
-| `1`-`6` / `↑↓` / `j`/`k` | 选择机柜节点 | 在 `DNS` / `DOCKER` / `PROXY` / `NAS` / `SSL` / `UPS` 间切换 |
-| `F` | **认真排查（耗时 2s）** | 读栈根治并降技术债 `-10`，但排查期间无法处理其他节点，其他火点继续掉血（按 `X` 可紧急中断） |
-| `R` | **重启大法 / 复活** | **宕机节点唯一复活手段**；对 `[宜R]` 故障瞬修最划算；对 `[宜F]` 会留 `+6` 技术债；有 24% 概率误伤隔壁节点 |
-| `G` | **糊弄过去** | `chmod -R 777` + 静音告警，瞬发回血止血，但技术债 `+24`，满 100% 触发**历史回旋镖**连炸三台 |
-| `D` | **甩锅给 DNS** | `[1] DNS` 活着且告警时瞬发暴击秒修；否则仅 20% 玄学生效，80% DNS 报复性掉血 |
-| `C` | **灌冰美式** | 降困意，但连喝会叠加心率飙升；超过 165 BPM 触发**真实手抖滑键**，药效退后还会**困意反弹** |
-| `S` | **抄 SO 2014 盲盒** | 盲敲 2014 年 StackOverflow 单行命令：全员回血 / 代码雨 / 跳舞猫 / 后台挖矿进程 |
-| `P` | **撸猫** | 送走跳上键盘的流浪电子猫；一直不撸会导致它强行切节点、打断排查甚至踩出新告警 |
-| `X` | **中断排查** | 正在读栈排查时紧急放弃当前日志去救别的火 |
-| `Y` / `N` | **折腾之魂弹窗** | 面对「要不顺手换 NixOS / 上 K8s？」的诱惑（不暂停游戏），敢干就 16 秒双倍积分并点燃两台 |
-| `Q` | 提前收工 | 进入本晚 SRE 复盘报告，再由复盘页退出 |
+| `1`-`6` / `↑↓` / `j`/`k` | Select Rack Node | Switch between `DNS`, `DOCKER`, `PROXY`, `NAS`, `SSL`, and `UPS` |
+| `F` | **Debug Logs (~2s)** | Clean root-cause fix (`-10` Tech Debt), but locks you in for 2–3s while other fires keep draining HP (press `X` to abort) |
+| `R` | **Reboot / Revive** | **Only way to revive `DEAD` nodes**; fastest clean fix for reboot-friendly outages; leaves `+6` Tech Debt on config bugs; `24%` chance to splash `-16% HP` onto a neighbor |
+| `G` | **Quick Hack (`chmod 777`)** | Instant fire suppression & huge heal, but adds `+24` Tech Debt — hitting `100%` triggers a **Tech Debt Boomerang** that ignites 3 nodes at once |
+| `D` | **Blame DNS** | Instant crit fix when `[1] DNS` is alive and broken; otherwise `20%` miracle fix / `80%` DNS retaliates (`-18% HP`) |
+| `C` | **Iced Americano** | Drops sleepiness, but chaining cups stacks heart rate (`BPM > 165` causes **real shaky slip-keys**) and triggers a **caffeine crash** (`2.4%/s` sleep rebound) |
+| `S` | **StackOverflow 2014 Gacha** | Paste an ancient one-liner: full-rack heal, Matrix code rain, dancing cyber-cat, deprecated error, or a mystery `totally-not-miner` process |
+| `P` | **Pet Cat** | Shoo the stray cyber-cat off your keyboard; ignoring it causes forced node switches, aborted debugs, or brand-new incidents |
+| `X` | **Abort Debug** | Drop your current stack trace immediately to handle an urgent fire |
+| `Y` / `N` | **2 AM Temptation** | Live prompt (no pause): *"Migrate everything to NixOS right now?"* — accept for `2x` score for 16s at the cost of 2 instant fires |
+| `Q` | Early Clock-Out | Opens the SRE Postmortem report before exiting |
 
-## 节奏与复盘
+## Highlights
 
-- **后半夜加压**：`04:00` 后偶发双告警，`05:00` 触发一次「黎明前暗涌」集中故障。
-- **动态 SRE 复盘报告**：按你的实际按键统计生成平均健康度、绿灯率、称号、运维画像、根本原因与改进措施。
+- **Escalating Late-Night Pacing**: Occasional double alerts after `04:00`, plus a **`05:00` Dawn Surge** climax before sunrise.
+- **42 Hand-Crafted Incidents**: 7 unique alerts per node with per-run deduplication so the same joke doesn't repeat back-to-back.
+- **Dynamic SRE Postmortem**: Computes real **Rack Health** & **Green Rate**, assigns an **Ops Persona** based on your actual keypresses, and generates tailored Root Cause & Action Items.
+- **Web Edition**: Also playable as a Swiss-minimalist Easter egg at [space.paff.dev/3am/](https://space.paff.dev/3am/) (EN / 中文 / 日本語).
 
 ## License
 
